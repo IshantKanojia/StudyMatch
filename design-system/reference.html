@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyMatch — Design System Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./tokens.css" />
+<style>
+  /* This reference sheet CONSUMES the tokens; it is a specimen, not product code. */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--sm-font-sans);
+    color: var(--sm-color-text-primary); background: var(--sm-color-background);
+    line-height: var(--sm-line-body); -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--sm-container-lg); margin: 0 auto; padding: var(--sm-space-48) var(--sm-space-32); }
+  header.hero { border-bottom: 1px solid var(--sm-color-divider); }
+  .eyebrow { font-size: var(--sm-font-size-overline); font-weight: 600; letter-spacing: var(--sm-tracking-overline);
+             text-transform: uppercase; color: var(--sm-color-primary); }
+  h1.title { font-size: var(--sm-font-size-h1-fluid); line-height: var(--sm-line-h1); letter-spacing: var(--sm-tracking-display);
+             font-weight: 700; margin: var(--sm-space-12) 0 var(--sm-space-8); }
+  .lede { font-size: var(--sm-font-size-body-lg); color: var(--sm-color-text-secondary); max-width: 60ch; margin: 0; }
+  section { padding: var(--sm-space-56) 0; border-bottom: 1px solid var(--sm-color-divider); }
+  section:last-child { border-bottom: 0; }
+  h2.sec { font-size: var(--sm-font-size-h3); font-weight: 600; letter-spacing: var(--sm-tracking-heading);
+           margin: 0 0 var(--sm-space-24); display: flex; align-items: baseline; gap: var(--sm-space-12); }
+  h2.sec small { font-size: var(--sm-font-size-caption); color: var(--sm-color-text-tertiary); font-weight: 400; letter-spacing: 0; }
+  h3.sub { font-size: var(--sm-font-size-label); text-transform: uppercase; letter-spacing: var(--sm-tracking-overline);
+           color: var(--sm-color-text-secondary); margin: var(--sm-space-32) 0 var(--sm-space-16); }
+  .grid { display: grid; gap: var(--sm-space-16); }
+  .cols-swatch { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  /* swatches */
+  .swatch { border: 1px solid var(--sm-color-border); border-radius: var(--sm-radius-md); overflow: hidden; background: var(--sm-color-surface); }
+  .swatch .chip { height: 64px; }
+  .swatch .meta { padding: var(--sm-space-8) var(--sm-space-12); }
+  .swatch .name { font-size: var(--sm-font-size-caption); font-weight: 600; }
+  .swatch .val { font-size: var(--sm-font-size-caption); color: var(--sm-color-text-secondary); font-family: var(--sm-font-mono); }
+  /* type specimens */
+  .type-row { display: flex; align-items: baseline; gap: var(--sm-space-24); padding: var(--sm-space-12) 0;
+              border-bottom: 1px solid var(--sm-color-divider); }
+  .type-row .tag { flex: 0 0 120px; font-size: var(--sm-font-size-caption); color: var(--sm-color-text-tertiary);
+                   font-family: var(--sm-font-mono); }
+  /* buttons */
+  .btn { font-family: var(--sm-font-sans); font-weight: 600; font-size: var(--sm-font-size-body-sm);
+         letter-spacing: .01em; border-radius: var(--sm-radius-md); height: 40px; padding: 0 var(--sm-space-16);
+         border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: var(--sm-space-8);
+         transition: background var(--sm-duration-fast) var(--sm-ease-standard), box-shadow var(--sm-duration-fast) var(--sm-ease-standard); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--sm-color-primary); color: var(--sm-color-primary-on); box-shadow: var(--sm-shadow-xs); }
+  .btn-primary:hover { background: var(--sm-color-primary-hover); }
+  .btn-secondary { background: var(--sm-color-secondary-subtle); color: var(--sm-color-text-primary); }
+  .btn-secondary:hover { background: var(--sm-color-divider); }
+  .btn-outline { background: transparent; border-color: var(--sm-color-border); color: var(--sm-color-text-primary); }
+  .btn-outline:hover { background: var(--sm-color-hover); border-color: var(--sm-color-border-strong); }
+  .btn-ghost { background: transparent; color: var(--sm-color-text-secondary); }
+  .btn-ghost:hover { background: var(--sm-color-hover); color: var(--sm-color-text-primary); }
+  .btn-danger { background: var(--sm-color-danger); color: #fff; }
+  .btn-danger:hover { background: var(--sm-color-danger-hover); }
+  .btn-sm { height: 32px; font-size: 13px; padding: 0 var(--sm-space-12); }
+  .btn-lg { height: 48px; font-size: 15px; padding: 0 var(--sm-space-24); }
+  .btn:disabled { background: var(--sm-color-disabled-bg); color: var(--sm-color-disabled-text); border-color: transparent; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--sm-space-12); align-items: center; }
+  /* cards / elevation */
+  .card { background: var(--sm-color-surface); border-radius: var(--sm-radius-lg); padding: var(--sm-space-24);
+          border: 1px solid var(--sm-color-border); }
+  .elev { background: var(--sm-color-surface); border-radius: var(--sm-radius-md); padding: var(--sm-space-16);
+          font-size: var(--sm-font-size-caption); color: var(--sm-color-text-secondary); }
+  /* form */
+  .field { display: flex; flex-direction: column; gap: var(--sm-space-8); max-width: 360px; }
+  label.lbl { font-size: var(--sm-font-size-label); font-weight: 500; letter-spacing: var(--sm-tracking-label); }
+  .input { height: 40px; border: 1px solid var(--sm-color-border); border-radius: var(--sm-radius-md);
+           padding: 0 var(--sm-space-12); font-size: var(--sm-font-size-body); font-family: var(--sm-font-sans);
+           background: var(--sm-color-surface); color: var(--sm-color-text-primary); }
+  .input:hover { border-color: var(--sm-color-border-strong); }
+  .input:focus { outline: none; box-shadow: var(--sm-shadow-focus); border-color: var(--sm-color-focus-ring); }
+  .input.err { border-color: var(--sm-color-danger); }
+  .help { font-size: var(--sm-font-size-caption); color: var(--sm-color-text-secondary); }
+  .help.err { color: var(--sm-color-danger); }
+  /* badges/pills */
+  .badge { font-size: var(--sm-font-size-caption); font-weight: 500; padding: 2px var(--sm-space-8); border-radius: var(--sm-radius-sm);
+           display: inline-flex; gap: 6px; align-items: center; }
+  .b-success { background: var(--sm-color-success-subtle); color: var(--sm-color-success); }
+  .b-warning { background: var(--sm-color-warning-subtle); color: var(--sm-color-warning); }
+  .b-danger  { background: var(--sm-color-danger-subtle);  color: var(--sm-color-danger); }
+  .b-info    { background: var(--sm-color-info-subtle);    color: var(--sm-color-info); }
+  .pill { border-radius: var(--sm-radius-pill); background: var(--sm-color-secondary-subtle); color: var(--sm-color-text-primary);
+          font-size: var(--sm-font-size-caption); padding: 4px var(--sm-space-12); display:inline-flex; gap:6px; align-items:center; }
+  .dot { width: 8px; height: 8px; border-radius: var(--sm-radius-pill); background: var(--sm-color-accent); }
+  /* spacing viz */
+  .space-bar { background: var(--sm-color-primary-subtle); border-left: 2px solid var(--sm-color-primary);
+               height: 20px; display: flex; align-items: center; padding-left: 8px; font-size: 12px;
+               color: var(--sm-color-text-secondary); font-family: var(--sm-font-mono); margin-bottom: 6px; }
+  /* radius viz */
+  .radius-box { width: 88px; height: 64px; background: var(--sm-color-primary-subtle); border: 1px solid var(--sm-color-primary);
+                display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-size:11px;
+                font-family: var(--sm-font-mono); color: var(--sm-color-primary); }
+  .match-card { background: var(--sm-gradient-match); border-radius: var(--sm-radius-xl); padding: var(--sm-space-32);
+                text-align: center; border: 1px solid var(--sm-color-border); }
+  .avatar { width: 56px; height: 56px; border-radius: var(--sm-radius-circle); background: var(--sm-color-primary);
+            color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600;
+            box-shadow: 0 0 0 2px var(--sm-color-surface), 0 0 0 4px var(--sm-color-accent); }
+  .themebtn { position: sticky; top: var(--sm-space-16); float: right; }
+  .note { font-size: var(--sm-font-size-caption); color: var(--sm-color-text-tertiary); margin-top: var(--sm-space-8); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <button class="btn btn-outline btn-sm themebtn" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme==='dark'?'light':'dark'">Toggle theme</button>
+    <div class="eyebrow">StudyMatch · Design System v1.0</div>
+    <h1 class="title">Visual reference sheet</h1>
+    <p class="lede">A living specimen that renders the design tokens. It is a reference artifact — not an
+      application screen. Every value here is driven by <code>tokens.css</code>. Read the full specification
+      in the numbered markdown docs.</p>
+  </div>
+</header>
+<div class="wrap">
+
+  <section>
+    <h2 class="sec">Color <small>90% neutral · 10% intent</small></h2>
+    <h3 class="sub">Brand & accent</h3>
+    <div class="grid cols-swatch" id="brand"></div>
+    <h3 class="sub">Status</h3>
+    <div class="grid cols-swatch" id="status"></div>
+    <h3 class="sub">Neutral (Ink) & structure</h3>
+    <div class="grid cols-swatch" id="neutral"></div>
+  </section>
+
+  <section>
+    <h2 class="sec">Typography <small>Inter · JetBrains Mono</small></h2>
+    <div id="type"></div>
+  </section>
+
+  <section>
+    <h2 class="sec">Buttons</h2>
+    <h3 class="sub">Variants (medium)</h3>
+    <div class="row">
+      <button class="btn btn-primary">Find a study partner</button>
+      <button class="btn btn-secondary">Skip for now</button>
+      <button class="btn btn-outline">Cancel</button>
+      <button class="btn btn-ghost">More</button>
+      <button class="btn btn-danger">Leave session</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+    </div>
+    <h3 class="sub">Sizes</h3>
+    <div class="row">
+      <button class="btn btn-primary btn-sm">Small</button>
+      <button class="btn btn-primary">Medium</button>
+      <button class="btn btn-primary btn-lg">Large</button>
+    </div>
+    <p class="note">Hover, press, and focus (Tab to a button) states are live.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Forms</h2>
+    <div class="row" style="align-items:flex-start; gap:var(--sm-space-32)">
+      <div class="field">
+        <label class="lbl" for="a">Subject or topic</label>
+        <input class="input" id="a" placeholder="e.g. Calculus II — integrals" />
+        <span class="help">Search anyone studying this right now.</span>
+      </div>
+      <div class="field">
+        <label class="lbl" for="b">School email</label>
+        <input class="input err" id="b" value="name@" />
+        <span class="help err">Enter a valid email like name@school.edu</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Elevation</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+      <div class="elev" style="box-shadow:var(--sm-shadow-xs)">xs · card</div>
+      <div class="elev" style="box-shadow:var(--sm-shadow-sm)">sm · hover card</div>
+      <div class="elev" style="box-shadow:var(--sm-shadow-md)">md · dropdown</div>
+      <div class="elev" style="box-shadow:var(--sm-shadow-lg)">lg · modal</div>
+      <div class="elev" style="box-shadow:var(--sm-shadow-xl)">xl · toast / FAB</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Spacing scale</h2>
+    <div id="space"></div>
+  </section>
+
+  <section>
+    <h2 class="sec">Border radius</h2>
+    <div class="row">
+      <div class="radius-box" style="border-radius:var(--sm-radius-sm)">sm 6</div>
+      <div class="radius-box" style="border-radius:var(--sm-radius-md)">md 8</div>
+      <div class="radius-box" style="border-radius:var(--sm-radius-lg)">lg 12</div>
+      <div class="radius-box" style="border-radius:var(--sm-radius-xl)">xl 16</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Badges, pills & presence</h2>
+    <div class="row">
+      <span class="badge b-success">✓ Available</span>
+      <span class="badge b-warning">Away</span>
+      <span class="badge b-danger">Disconnected</span>
+      <span class="badge b-info">Searching</span>
+      <span class="pill"><span class="dot"></span> Live · Calc II</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Signature moment <small>the one place we use color + a gradient</small></h2>
+    <div class="match-card">
+      <div class="avatar">JS</div>
+      <h3 style="margin:var(--sm-space-16) 0 var(--sm-space-4); font-size:var(--sm-font-size-h4)">Matched. Say hi 👋</h3>
+      <p style="color:var(--sm-color-text-secondary); margin:0 0 var(--sm-space-16)">You're both studying <strong>Calculus II — integrals</strong>.</p>
+      <button class="btn btn-primary">Open whiteboard</button>
+    </div>
+  </section>
+
+</div>
+<script>
+  const swatch = (name, varName) =>
+    `<div class="swatch"><div class="chip" style="background:var(${varName})"></div>
+     <div class="meta"><div class="name">${name}</div><div class="val">${varName}</div></div></div>`;
+  document.getElementById('brand').innerHTML = [
+    ['Primary','--sm-color-primary'],['Primary hover','--sm-color-primary-hover'],
+    ['Primary subtle','--sm-color-primary-subtle'],['Secondary','--sm-color-secondary'],
+    ['Accent (match)','--sm-color-accent'],['Accent subtle','--sm-color-accent-subtle'],
+    ['Selection','--sm-color-selection'],['Focus ring','--sm-color-focus-ring']
+  ].map(x=>swatch(...x)).join('');
+  document.getElementById('status').innerHTML = [
+    ['Success','--sm-color-success'],['Warning','--sm-color-warning'],
+    ['Danger','--sm-color-danger'],['Info','--sm-color-info']
+  ].map(x=>swatch(...x)).join('');
+  document.getElementById('neutral').innerHTML = [
+    ['Background','--sm-color-background'],['Surface','--sm-color-surface'],
+    ['Surface sunken','--sm-color-surface-sunken'],['Border','--sm-color-border'],
+    ['Divider','--sm-color-divider'],['Text primary','--sm-color-text-primary'],
+    ['Text secondary','--sm-color-text-secondary'],['Text tertiary','--sm-color-text-tertiary']
+  ].map(x=>swatch(...x)).join('');
+  const types = [
+    ['display','Display 56','font-size:var(--sm-font-size-display-fluid);font-weight:700;letter-spacing:-.02em;line-height:1.05'],
+    ['h1','Heading 1 · 40','font-size:var(--sm-font-size-h1);font-weight:700;letter-spacing:-.02em'],
+    ['h2','Heading 2 · 32','font-size:var(--sm-font-size-h2);font-weight:700;letter-spacing:-.015em'],
+    ['h3','Heading 3 · 24','font-size:var(--sm-font-size-h3);font-weight:600'],
+    ['h4','Heading 4 · 20','font-size:var(--sm-font-size-h4);font-weight:600'],
+    ['body-lg','Body Large · 18 — the fastest way to stop being stuck.','font-size:var(--sm-font-size-body-lg)'],
+    ['body','Body · 16 — find another student studying the same topic.','font-size:var(--sm-font-size-body)'],
+    ['body-sm','Body Small · 14 — supporting UI copy and descriptions.','font-size:var(--sm-font-size-body-sm)'],
+    ['label','LABEL · 13','font-size:var(--sm-font-size-label);font-weight:500;letter-spacing:.02em'],
+    ['caption','Caption · 12 — timestamps & helper text','font-size:var(--sm-font-size-caption);color:var(--sm-color-text-secondary)'],
+    ['code','Code · ∫ x² dx = x³/3 + C','font-family:var(--sm-font-mono);font-size:var(--sm-font-size-code)']
+  ];
+  document.getElementById('type').innerHTML = types.map(([tag,txt,st])=>
+    `<div class="type-row"><span class="tag">${tag}</span><span style="${st}">${txt}</span></div>`).join('');
+  document.getElementById('space').innerHTML = [4,8,12,16,20,24,32,40,48,56,64,80,96].map(n=>
+    `<div class="space-bar" style="width:${n}px;min-width:${n}px">${''}</div><span class="val" style="font-family:var(--sm-font-mono);font-size:11px;color:var(--sm-color-text-tertiary)">space-${n}</span>`
+  ).map((h,i)=> i%2===0 ? `<div style="display:flex;align-items:center;gap:12px">${h}` : `${h}</div>`).join('');
+</script>
+</body>
+</html>

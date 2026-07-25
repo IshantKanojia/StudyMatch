@@ -1,0 +1,320 @@
+/* ============================================================================
+   StudyMatch — Design Tokens (CSS Custom Properties)
+   Version 1.0 "Foundation"
+   Single source of truth for color, type, space, radius, shadow, motion, z.
+   Consume the SEMANTIC tokens (--sm-color-primary), not the primitives
+   (--sm-indigo-600). Primitives exist only to feed semantics + theming.
+   ============================================================================ */
+
+:root {
+  /* ---------------------------------------------------------------- PRIMITIVES */
+  /* Ink (cool neutral) */
+  --sm-ink-0:   #FFFFFF;
+  --sm-ink-25:  #FBFCFD;
+  --sm-ink-50:  #F5F7FA;
+  --sm-ink-100: #ECEFF3;
+  --sm-ink-150: #E1E6ED;
+  --sm-ink-200: #D3DAE3;
+  --sm-ink-300: #B7C0CD;
+  --sm-ink-400: #94A0B0;
+  --sm-ink-500: #6B7789;
+  --sm-ink-600: #4E5968;
+  --sm-ink-700: #39424E;
+  --sm-ink-800: #242B34;
+  --sm-ink-900: #161B22;
+  --sm-ink-950: #0D1117;
+
+  /* Indigo (primary) */
+  --sm-indigo-50:  #EEF0FE;
+  --sm-indigo-100: #E0E6FF;
+  --sm-indigo-200: #C4CDFC;
+  --sm-indigo-300: #9AAAF8;
+  --sm-indigo-400: #7B8DFB;
+  --sm-indigo-500: #5B6BF0;
+  --sm-indigo-600: #3D4ED8;
+  --sm-indigo-700: #3138B8;
+  --sm-indigo-800: #282E93;
+  --sm-indigo-900: #20256E;
+
+  /* Teal (accent — "the match") */
+  --sm-teal-50:  #E6F7F1;
+  --sm-teal-100: #C4EEDF;
+  --sm-teal-200: #8FDCC2;
+  --sm-teal-300: #4FC7A1;
+  --sm-teal-500: #12B886;
+  --sm-teal-600: #0E9E76;
+  --sm-teal-700: #0A7D5C;
+
+  /* Status ramps */
+  --sm-emerald-50:  #E7F6EE;
+  --sm-emerald-500: #1BA85F;
+  --sm-emerald-600: #0F9E5A;
+  --sm-emerald-700: #0F7A45;
+
+  --sm-amber-50:  #FDF3E7;
+  --sm-amber-500: #F59E0B;
+  --sm-amber-600: #D97706;
+  --sm-amber-700: #B45309;
+
+  --sm-red-50:  #FDECEC;
+  --sm-red-100: #FAD4D5;
+  --sm-red-300: #F19DA0;
+  --sm-red-500: #EF4444;
+  --sm-red-600: #DC2B32;
+  --sm-red-700: #C41E24;
+
+  --sm-sky-50:  #E8F3FD;
+  --sm-sky-500: #2E9BEA;
+  --sm-sky-600: #1877D6;
+  --sm-sky-700: #0B6FC7;
+
+  /* -------------------------------------------------------- SEMANTIC (LIGHT) */
+  /* Brand / action */
+  --sm-color-primary:          var(--sm-indigo-600);
+  --sm-color-primary-hover:    var(--sm-indigo-700);
+  --sm-color-primary-active:   var(--sm-indigo-800);
+  --sm-color-primary-subtle:   var(--sm-indigo-50);
+  --sm-color-primary-on:       var(--sm-ink-0);
+
+  --sm-color-secondary:        var(--sm-ink-800);
+  --sm-color-secondary-subtle: var(--sm-ink-100);
+
+  --sm-color-accent:           var(--sm-teal-700);
+  --sm-color-accent-subtle:    var(--sm-teal-50);
+  --sm-color-accent-on:        var(--sm-ink-0);
+
+  /* Status */
+  --sm-color-success:          var(--sm-emerald-700);
+  --sm-color-success-solid:    var(--sm-emerald-600);
+  --sm-color-success-subtle:   var(--sm-emerald-50);
+  --sm-color-warning:          var(--sm-amber-700);
+  --sm-color-warning-solid:    var(--sm-amber-600);
+  --sm-color-warning-subtle:   var(--sm-amber-50);
+  --sm-color-danger:           var(--sm-red-600);
+  --sm-color-danger-hover:     var(--sm-red-700);
+  --sm-color-danger-subtle:    var(--sm-red-50);
+  --sm-color-info:             var(--sm-sky-700);
+  --sm-color-info-solid:       var(--sm-sky-600);
+  --sm-color-info-subtle:      var(--sm-sky-50);
+
+  /* Surfaces & structure */
+  --sm-color-background:       var(--sm-ink-25);
+  --sm-color-surface:          var(--sm-ink-0);
+  --sm-color-surface-elevated: var(--sm-ink-0);
+  --sm-color-surface-sunken:   var(--sm-ink-50);
+  --sm-color-border:           var(--sm-ink-200);
+  --sm-color-border-strong:    var(--sm-ink-300);
+  --sm-color-divider:          var(--sm-ink-150);
+
+  /* Text */
+  --sm-color-text-primary:     var(--sm-ink-900);
+  --sm-color-text-secondary:   var(--sm-ink-500);
+  --sm-color-text-tertiary:    var(--sm-ink-400);
+  --sm-color-text-on-color:    var(--sm-ink-0);
+  --sm-color-text-link:        var(--sm-indigo-600);
+
+  /* Interaction & state */
+  --sm-color-hover:            var(--sm-ink-50);
+  --sm-color-active:           var(--sm-ink-100);
+  --sm-color-selection:        var(--sm-indigo-100);
+  --sm-color-focus-ring:       var(--sm-indigo-500);
+  --sm-color-disabled-bg:      var(--sm-ink-100);
+  --sm-color-disabled-text:    var(--sm-ink-400);
+  --sm-color-overlay:          rgba(13, 17, 23, 0.48);
+
+  /* The ONE sanctioned gradient (match-success surface only) */
+  --sm-gradient-match: linear-gradient(160deg, #EEF0FE 0%, #E6F7F1 100%);
+
+  /* ----------------------------------------------------------------- TYPE */
+  --sm-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                  Roboto, Helvetica, Arial, sans-serif;
+  --sm-font-display: "Inter Display", var(--sm-font-sans);
+  --sm-font-mono: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo,
+                  Consolas, "Liberation Mono", monospace;
+
+  --sm-font-weight-regular: 400;
+  --sm-font-weight-medium:  500;
+  --sm-font-weight-semibold: 600;
+  --sm-font-weight-bold:    700;
+
+  /* Sizes (rem) */
+  --sm-font-size-display:  3.5rem;   /* 56 */
+  --sm-font-size-h1:       2.5rem;   /* 40 */
+  --sm-font-size-h2:       2rem;     /* 32 */
+  --sm-font-size-h3:       1.5rem;   /* 24 */
+  --sm-font-size-h4:       1.25rem;  /* 20 */
+  --sm-font-size-body-lg:  1.125rem; /* 18 */
+  --sm-font-size-body:     1rem;     /* 16 */
+  --sm-font-size-body-sm:  0.875rem; /* 14 */
+  --sm-font-size-caption:  0.75rem;  /* 12 */
+  --sm-font-size-label:    0.8125rem;/* 13 */
+  --sm-font-size-overline: 0.6875rem;/* 11 */
+  --sm-font-size-code:     0.875rem; /* 14 */
+
+  /* Fluid headings */
+  --sm-font-size-display-fluid: clamp(2.25rem, 1.2rem + 4.5vw, 3.5rem);
+  --sm-font-size-h1-fluid:      clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+  --sm-font-size-h2-fluid:      clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+
+  /* Line heights */
+  --sm-line-display: 1.05;
+  --sm-line-h1: 1.15;
+  --sm-line-h2: 1.2;
+  --sm-line-h3: 1.3;
+  --sm-line-h4: 1.4;
+  --sm-line-body: 1.6;
+  --sm-line-tight: 1.35;
+
+  /* Letter spacing */
+  --sm-tracking-display: -0.02em;
+  --sm-tracking-heading: -0.015em;
+  --sm-tracking-normal: 0;
+  --sm-tracking-label: 0.02em;
+  --sm-tracking-overline: 0.08em;
+
+  --sm-measure: 68ch;
+
+  /* --------------------------------------------------------------- SPACING */
+  --sm-space-0: 0;
+  --sm-space-4: 0.25rem;
+  --sm-space-8: 0.5rem;
+  --sm-space-12: 0.75rem;
+  --sm-space-16: 1rem;
+  --sm-space-20: 1.25rem;
+  --sm-space-24: 1.5rem;
+  --sm-space-32: 2rem;
+  --sm-space-40: 2.5rem;
+  --sm-space-48: 3rem;
+  --sm-space-56: 3.5rem;
+  --sm-space-64: 4rem;
+  --sm-space-80: 5rem;
+  --sm-space-96: 6rem;
+
+  /* ------------------------------------------------------------ BREAKPOINTS */
+  --sm-bp-sm: 480px;
+  --sm-bp-md: 768px;
+  --sm-bp-lg: 1024px;
+  --sm-bp-xl: 1280px;
+  --sm-bp-2xl: 1536px;
+
+  /* -------------------------------------------------------------- CONTAINERS */
+  --sm-container-sm: 640px;
+  --sm-container-md: 960px;
+  --sm-container-lg: 1120px;
+  --sm-container-xl: 1200px;
+  --sm-container-full: 100%;
+
+  /* ---------------------------------------------------------------- RADIUS */
+  --sm-radius-none: 0;
+  --sm-radius-sm: 6px;
+  --sm-radius-md: 8px;
+  --sm-radius-lg: 12px;
+  --sm-radius-xl: 16px;
+  --sm-radius-pill: 999px;
+  --sm-radius-circle: 50%;
+
+  /* ---------------------------------------------------------------- SHADOWS */
+  --sm-shadow-none: none;
+  --sm-shadow-xs: 0 1px 2px rgba(22,27,34,0.06), 0 1px 1px rgba(22,27,34,0.04);
+  --sm-shadow-sm: 0 1px 2px rgba(22,27,34,0.06), 0 2px 6px rgba(22,27,34,0.06);
+  --sm-shadow-md: 0 2px 4px rgba(22,27,34,0.06), 0 6px 16px rgba(22,27,34,0.08);
+  --sm-shadow-lg: 0 4px 8px rgba(22,27,34,0.06), 0 12px 32px rgba(22,27,34,0.12);
+  --sm-shadow-xl: 0 8px 16px rgba(22,27,34,0.08), 0 20px 48px rgba(22,27,34,0.16);
+  --sm-shadow-inset: inset 0 1px 2px rgba(22,27,34,0.06);
+  --sm-shadow-focus: 0 0 0 2px var(--sm-color-surface),
+                     0 0 0 4px var(--sm-color-focus-ring);
+
+  /* ----------------------------------------------------------------- ICONS */
+  --sm-icon-xs: 12px;
+  --sm-icon-sm: 16px;
+  --sm-icon-md: 18px;
+  --sm-icon-lg: 24px;
+  --sm-icon-xl: 32px;
+  --sm-icon-stroke: 1.75;
+
+  /* ---------------------------------------------------------------- MOTION */
+  --sm-duration-instant: 80ms;
+  --sm-duration-fast: 140ms;
+  --sm-duration-base: 200ms;
+  --sm-duration-slow: 280ms;
+  --sm-duration-slower: 400ms;
+  --sm-duration-celebrate: 600ms;
+
+  --sm-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sm-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --sm-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --sm-ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --sm-ease-linear: linear;
+
+  /* ------------------------------------------------------------------ Z-INDEX */
+  --sm-z-base: 0;
+  --sm-z-sticky: 100;
+  --sm-z-nav: 200;
+  --sm-z-dropdown: 300;
+  --sm-z-overlay: 400;
+  --sm-z-modal: 500;
+  --sm-z-toast: 600;
+  --sm-z-max: 9999;
+}
+
+/* ========================================================== DARK MODE (PLANNED)
+   Same semantic tokens, remapped. Enable via [data-theme="dark"] or the media
+   query below. Components need no changes. Elevation is carried by surface
+   lightness + border on dark, not shadow. */
+[data-theme="dark"] {
+  --sm-color-background:       var(--sm-ink-950);
+  --sm-color-surface:          #161B22;
+  --sm-color-surface-elevated: #1C232C;
+  --sm-color-surface-sunken:   #0A0E13;
+  --sm-color-border:           #2A313B;
+  --sm-color-border-strong:    #3A424E;
+  --sm-color-divider:          #20262E;
+
+  --sm-color-text-primary:     #ECEFF3;
+  --sm-color-text-secondary:   var(--sm-ink-400);
+  --sm-color-text-tertiary:    var(--sm-ink-500);
+  --sm-color-text-link:        var(--sm-indigo-400);
+
+  --sm-color-primary:          var(--sm-indigo-600); /* fills keep white text */
+  --sm-color-primary-hover:    var(--sm-indigo-500);
+  --sm-color-primary-subtle:   rgba(61, 78, 216, 0.16);
+  --sm-color-accent:           var(--sm-teal-600);
+  --sm-color-accent-subtle:    rgba(14, 158, 118, 0.16);
+
+  --sm-color-hover:            rgba(255, 255, 255, 0.04);
+  --sm-color-active:           rgba(255, 255, 255, 0.08);
+  --sm-color-selection:        rgba(61, 78, 216, 0.28);
+  --sm-color-focus-ring:       var(--sm-indigo-400);
+  --sm-color-disabled-bg:      #1C232C;
+  --sm-color-disabled-text:    var(--sm-ink-600);
+  --sm-color-overlay:          rgba(0, 0, 0, 0.64);
+
+  /* Subtle shadows only on true overlays in dark mode */
+  --sm-shadow-xs: none;
+  --sm-shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --sm-shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+  --sm-shadow-lg: 0 12px 32px rgba(0,0,0,0.6);
+  --sm-shadow-xl: 0 20px 48px rgba(0,0,0,0.7);
+}
+
+/* Optional: follow OS preference automatically.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { ... same as [data-theme="dark"] ... }
+} */
+
+/* ------------------------------------------------------- REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------- BASE RECOMMENDATIONS */
+/* Text selection uses the brand selection color everywhere. */
+::selection { background: var(--sm-color-selection); color: var(--sm-color-text-primary); }
+
+/* Standard, never-removed focus indicator. */
+:focus-visible { outline: none; box-shadow: var(--sm-shadow-focus); border-radius: inherit; }
